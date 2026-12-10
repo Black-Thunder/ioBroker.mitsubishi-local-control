@@ -68,6 +68,7 @@ The device ID is derived from the device MAC address.
 | rssi                     | number  | Wi-Fi signal strength (RSSI)           |
 | runtimeMinutes           | number  | Total runtime of the device in minutes |
 | serial                   | string  | Device serial number                   |
+| unreachable              | boolean | `true` when the device is unreachable |
 | wideVaneAdjustment       | boolean | Wide vane adjustment                   |
 | windAndWindBreakDirect   | number  | Wind and windbreak direction           |
 
