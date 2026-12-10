@@ -68,6 +68,7 @@ Die Geräte-ID wird aus der MAC-Adresse des Geräts abgeleitet.
 | rssi                     | number  | WLAN-Signalstärke (RSSI)                |
 | runtimeMinutes           | number  | Gesamtlaufzeit des Geräts in Minuten    |
 | serial                   | string  | Seriennummer des Geräts                 |
+| unreachable              | boolean | `true`, wenn das Gerät unerreichbar ist |
 | wideVaneAdjustment       | boolean | Breite Lamellenverstellung              |
 | windAndWindBreakDirect   | number  | Wind- und Windschutzrichtung            |
 

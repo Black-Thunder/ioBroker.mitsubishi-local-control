@@ -158,10 +158,9 @@ class MitsubishiLocalControl extends utils.Adapter {
 
 	private async setDeviceOnlineState(mac: string | undefined, isOnline: boolean): Promise<void> {
 		if (mac) {
-			await this.setState(`${this.namespace}.devices.${mac.replace(/:/g, "")}.info.deviceOnline`, {
-				val: isOnline,
-				ack: true,
-			});
+			const infoId = `${this.namespace}.devices.${mac.replace(/:/g, "").replace(this.FORBIDDEN_CHARS, "")}.info`;
+			await this.setState(`${infoId}.deviceOnline`, { val: isOnline, ack: true });
+			await this.setState(`${infoId}.unreachable`, { val: !isOnline, ack: true });
 		}
 	}
 
@@ -284,6 +283,19 @@ class MitsubishiLocalControl extends utils.Adapter {
 				write: false,
 				desc: "Indicates if device is reachable",
 				def: false,
+			},
+			native: {},
+		});
+
+		await this.setObjectNotExistsAsync(`${deviceId}.info.unreachable`, {
+			type: "state",
+			common: {
+				name: "Is device unreachable",
+				type: "boolean",
+				role: "indicator.maintenance.unreach",
+				read: true,
+				write: false,
+				desc: "Indicates if device is unreachable",
 			},
 			native: {},
 		});

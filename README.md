@@ -40,6 +40,10 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 	### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (Black-Thunder) Added an `unreachable` state per device for ioBroker type detection (#147).
+
 ### 2.0.0 (2026-10-02)
 
 - (copilot) Adapter requires node.js >= 22 now
