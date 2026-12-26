@@ -19,7 +19,7 @@ preserve unrelated work. Keep this guide current when project conventions change
 | `admin/jsonConfig.json`, `admin/i18n/` | Admin settings and translations |
 | `src/main.test.ts`, `test/` | TypeScript test example, Mocha setup, package and integration tests |
 | `README.md`, `docs/en/`, `docs/de/` | Overview, changelog and user guides |
-| `package.json`, `.releaseconfig.json` | npm scripts, package contents and release hooks |
+| `package.json`, `.releaseconfig.json` | npm scripts, package contents and release plugins |
 | `.github/workflows/test-and-release.yml` | CI checks, cross-platform tests and npm deployment |
 
 ## Build and compatibility
@@ -27,14 +27,13 @@ preserve unrelated work. Keep this guide current when project conventions change
 - Write TypeScript compatible with Node.js 22, the minimum supported runtime.
   Keep compatibility with the controller and admin versions in `io-package.json`.
 - Edit `src/`. Never hand-edit generated JavaScript or source maps in `build/`.
-  This repository tracks both and includes `build/` in the npm package.
-  Regenerate them with `npm run build` and include the corresponding changes
-  when committing source changes. Inspect the diff for unrelated output.
-- The `prebuild` script removes `build/` before compilation. Check for local
-  changes there first. The release hook also runs the build before committing.
-- `common.nogit` is unset. Preserve the existing GitHub installation workflow.
-  Treat removal of tracked output and migration to `common.nogit` as a separate
-  task. Do not introduce build steps in npm installation hooks.
+  Git ignores `build/`. Never commit it. Keep it in `package.json` under
+  `files` so the npm package includes the entry point `build/main.js`.
+- Run `npm run build` before local tests and packaging. The `prebuild` script
+  removes the previous output. Keep `build: true` in both the adapter test
+  and deployment actions. Do not introduce build steps in npm installation hooks.
+- Keep `common.nogit: true` because GitHub checkouts lack compiled files.
+  Users install the published package through ioBroker.
 
 ## Device communication
 
@@ -99,7 +98,7 @@ use `npm.cmd` if PowerShell blocks the npm script.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run build` | Regenerate tracked output |
+| `npm run build` | Compile TypeScript into the ignored `build/` directory |
 | `npm run check` | Type-check without emitting files |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run `test:ts` and `test:package` |

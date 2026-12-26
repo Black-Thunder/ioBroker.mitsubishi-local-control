@@ -1,6 +1,7 @@
 {
   "common": {
     "name": "mitsubishi-local-control",
+    "nogit": true,
     "version": "2.0.1",
     "news": {
       "2.0.1": {
