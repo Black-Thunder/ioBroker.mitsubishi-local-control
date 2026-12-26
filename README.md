@@ -39,10 +39,11 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
 ### **WORK IN PROGRESS**
 
-- (Black-Thunder) Direct installation from GitHub is no longer supported. Install a published version through ioBroker Admin.
-- (Black-Thunder) Raised the minimum required js-controller version to 7.0.7.
+- (Black-Thunder) BREAKING: Requires js-controller 7.0.7 or newer.
+- (Black-Thunder) BREAKING: Direct installation from GitHub is no longer supported.
 
 ### 2.0.1 (2026-12-10)
 
