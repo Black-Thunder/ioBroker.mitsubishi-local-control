@@ -39,8 +39,7 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 3.0.0 (2026-12-26)
 
 - (Black-Thunder) BREAKING: Requires js-controller 7.0.7 or newer.
 - (Black-Thunder) BREAKING: Direct installation from GitHub is no longer supported.
@@ -62,10 +61,6 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 ### 1.0.5 (2026-01-13)
 
 - (Black-Thunder) Creation of adapter objects was fixed
-
-### 1.0.4 (2026-01-11)
-
-- (Black-Thunder) Dependencies were updated
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

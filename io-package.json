@@ -2,8 +2,21 @@
   "common": {
     "name": "mitsubishi-local-control",
     "nogit": true,
-    "version": "2.0.1",
+    "version": "3.0.0",
     "news": {
+      "3.0.0": {
+        "en": "BREAKING: Requires js-controller 7.0.7 or newer.\nBREAKING: Direct installation from GitHub is no longer supported.",
+        "de": "WICHTIG: Benötigt JS-Controller 7.0.7 oder neuer.\nWICHTIG: Direktinstallation von GitHub wird nicht mehr unterstützt.",
+        "ru": "ВАЖНО! Требуется js-контроллер 7.0.7 или новее.\nВАЖНО! Прямая установка с GitHub больше не поддерживается.",
+        "pt": "AVARIA: Requer o js-controller 7.0.7 ou novo.\nAVISO: A instalação direta do GitHub não é mais suportada.",
+        "nl": "BREAKING: vereist js-controller 7.0.7 of nieuwer.\nBREAKING: Directe installatie vanaf GitHub wordt niet langer ondersteund.",
+        "fr": "RUPTURE : nécessite JS-Controller 7.0.7 ou plus.\nRUPTURE : L'installation directe depuis GitHub n'est plus possible.",
+        "it": "ULTIMO: Richiede js-controller 7.0.7 o più recente.\nULTIM'ORA: L'installazione diretta da GitHub non è più supportata.",
+        "es": "ÚLTIMA HORA: Requiere js-controller 7.0.7 o más.\nÚLTIMA HORA: Ya no se admite la instalación directa desde GitHub.",
+        "pl": "BREAKING: Wymaga js-controller 7.0.7 lub nowszego.\nBREAKING: Bezpośrednia instalacja z GitHub nie jest już obsługiwana.",
+        "uk": "ЗРИВ: Потрібен js-контролер 7.0.7 або новішої версії.\nПЕРЕВЕРШЕННЯ: Пряма установка з GitHub більше не підтримується.",
+        "zh-cn": "中断：需要 js-controller 7.0.7 或更高版本。\nBREAKING：不再支持从 GitHub 直接安装。"
+      },
       "2.0.1": {
         "en": "Added an `unreachable` state per device for ioBroker type detection (#147).",
         "de": "Status „Unerreichbar“ pro Gerät für ioBroker-Typerkennung hinzugefügt (#147).",
@@ -81,19 +94,6 @@
         "pl": "Oczyściłem jakiś kod",
         "uk": "Чистий код",
         "zh-cn": "清理了密码"
-      },
-      "1.0.2": {
-        "en": "Implemented command coalescing and mapped AUTO mode correctly",
-        "de": "Befehlszusammenführung wurde implementiert und AUTO-Modus wird nun korrekt zugeordnet",
-        "ru": "Реализовано коалесцирование команд и правильно отображен режим AUTO",
-        "pt": "Comando implementado coalescing e modo AUTO mapeado corretamente",
-        "nl": "Geïmplementeerd commando coalescing en in kaart gebracht AUTO-modus correct",
-        "fr": "Mise en œuvre de la commande de regroupement et de cartographie du mode AUTO correctement",
-        "it": "Comando implementato carbonizzazione e mappato modalità AUTO correttamente",
-        "es": "Aplicación de comando coalescing y mapeado modo AUTO correctamente",
-        "pl": "Wdrożenie komendy koalessing i mapowanie trybu AUTO poprawnie",
-        "uk": "Впроваджено командне вугілля та картований режим АВТО правильно",
-        "zh-cn": "正确连接和映射 AUTO 模式"
       }
     },
     "titleLang": {
