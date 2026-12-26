@@ -66,7 +66,7 @@
     "build:ts": "build-adapter ts",
     "watch:ts": "build-adapter ts --watch",
     "test:unit": "mocha --config test/mocharc.custom.json \"src/**/*.test.ts\"",
-    "test:package": "mocha test/package --exit",
+    "test:package": "mocha test/package test/release-lockfile.js --exit",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:unit && npm run test:package",
     "check": "tsc --noEmit",
@@ -74,6 +74,7 @@
     "lint": "eslint -c eslint.config.mjs .",
     "lint:fix": "eslint -c eslint.config.mjs . --fix",
     "translate": "translate-adapter",
+    "prerelease": "npm ci",
     "release": "release-script",
     "dev-server": "dev-server",
     "fix-and-build": "npm run lint:fix && npx prettier --write . && npm run build"

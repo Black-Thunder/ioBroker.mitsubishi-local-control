@@ -130,6 +130,14 @@ use `npm.cmd` if PowerShell blocks the npm script.
 - Only release on explicit request. Use the configured release script
   (`npm run release patch`, `minor` or `major` as requested). Leave version
   bumps, `common.news` and release changelog conversion to the release process.
+- The npm `prerelease` script runs `npm ci` before the release CLI starts,
+  including dry runs. Keep automatic lockfile regeneration disabled in
+  `.releaseconfig.json`. The release hooks update only `version` and
+  `packages[""].version` in `package-lock.json` before manual review and
+  verify the result against HEAD after review, before Git commits and tags.
+  This preserves optional dependencies for other platforms. Commit dependency
+  changes separately and never pass `--update-lockfile` or `--force-update-lockfile`.
+  The CLI skips exec hooks in dry runs. Run `npm run test:package` to test them.
 - Require explicit authorization for pushes, tags, publishing, external posts,
   opening or commenting on issues or pull requests, and rewriting Git history.
   Preserve the published adapter name and namespace.

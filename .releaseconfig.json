@@ -1,3 +1,8 @@
 {
-	"plugins": ["iobroker", "license", "manual-review"]
+	"plugins": ["iobroker", "license", "manual-review"],
+	"updateLockfile": false,
+	"exec": {
+		"before_commit": "node scripts/release-lockfile.js update",
+		"commit": "node scripts/release-lockfile.js verify"
+	}
 }
