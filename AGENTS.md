@@ -17,7 +17,7 @@ preserve unrelated work. Keep this guide current when project conventions change
 | `src/lib/adapter-config.d.ts` | TypeScript declarations for adapter settings |
 | `io-package.json` | Adapter metadata, controller and admin requirements, native defaults and instance objects |
 | `admin/jsonConfig.json`, `admin/i18n/` | Admin settings and translations |
-| `src/main.test.ts`, `test/` | TypeScript test example, Mocha setup, package and integration tests |
+| `src/**/*.test.ts`, `test/` | Unit tests, Mocha setup, package and integration tests |
 | `README.md`, `docs/en/`, `docs/de/` | Overview, changelog and user guides |
 | `package.json`, `.releaseconfig.json` | npm scripts, package contents and release plugins |
 | `.github/workflows/test-and-release.yml` | CI checks, cross-platform tests and npm deployment |
@@ -101,12 +101,12 @@ use `npm.cmd` if PowerShell blocks the npm script.
 | `npm run build` | Compile TypeScript into the ignored `build/` directory |
 | `npm run check` | Type-check without emitting files |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run `test:ts` and `test:package` |
+| `npm test` | Run `test:unit` and `test:package` |
 | `npm run test:integration` | Run the adapter with a real js-controller via `@iobroker/testing` |
 
 - Add focused `*.test.ts` files alongside changed logic. Run them with
-  `npm run test:ts`. The current Mocha/Chai example in `src/main.test.ts`
-  is a placeholder and provides no device behavior coverage.
+  `npm run test:unit`. Keep this script name for the ioBroker CI action.
+  Use Mocha with `node:assert/strict` and run `npm run coverage` for coverage.
 - Mock network traffic and use synthetic device data. Cover failed requests,
   state acknowledgements and recovery where relevant. Keep automated tests
   independent of real devices and credentials.
