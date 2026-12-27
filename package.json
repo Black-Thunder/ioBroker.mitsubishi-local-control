@@ -74,7 +74,6 @@
     "lint": "eslint -c eslint.config.mjs .",
     "lint:fix": "eslint -c eslint.config.mjs . --fix",
     "translate": "translate-adapter",
-    "prerelease": "npm ci",
     "release": "release-script",
     "dev-server": "dev-server",
     "fix-and-build": "npm run lint:fix && npx prettier --write . && npm run build"
